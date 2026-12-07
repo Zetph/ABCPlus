@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC+ · A Better Companion + for VRChat creators</title>
+<meta name="description" content="ABC+ organises, updates and sets up your VRChat projects, alongside the VRChat Creator Companion. Free for Windows.">
+<meta property="og:title" content="ABC+ · A Better Companion +">
+<meta property="og:description" content="Organise, update and set up your VRChat projects. Free for Windows.">
+<meta property="og:image" content="screenshot.webp">
+<link rel="icon" href="favicon.png">
+<style>
+  @font-face { font-family: "Urbanist"; src: url("urbanist.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --bg: #141414; --text: #ededed; --muted: #a9adb6; --accent: #9fb8ff; --accent-rgb: 159 184 255;
+    --glass: rgba(255, 255, 255, 0.06); --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.16);
+    --heading: "Urbanist", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  #bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; display: block; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+  header img { width: 34px; height: 34px; }
+  header .name { font: 700 20px var(--heading); letter-spacing: .01em; }
+  header nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+  header nav a { color: var(--muted); }
+  header nav a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { text-align: center; padding: 56px 0 30px; }
+  .hero img.logo { width: 96px; height: 96px; filter: drop-shadow(0 12px 30px rgb(var(--accent-rgb) / .35)); }
+  h1 { font: 800 clamp(38px, 6vw, 64px)/1.05 var(--heading); margin: 18px 0 14px; letter-spacing: -.01em; }
+  h1 .plus { color: var(--accent); }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 auto 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 4px; font-weight: 600; font-size: 17px; border: 1px solid transparent; transition: transform .15s, box-shadow .15s, background .15s; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #10131c; box-shadow: 0 10px 30px rgb(var(--accent-rgb) / .35); }
+  .btn.primary:hover { box-shadow: 0 14px 38px rgb(var(--accent-rgb) / .5); }
+  .btn.ghost { background: var(--glass); color: var(--text); border-color: var(--line-strong); backdrop-filter: blur(16px); font-size: 15px; padding: 12px 20px; }
+  .btn svg { width: 20px; height: 20px; }
+  @media (max-width: 480px) { .btn { white-space: nowrap; font-size: 16px; padding: 13px 18px; } }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+  .shot { margin: 46px auto 0; max-width: 1000px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .4); background: #1a1a1a; }
+  .shot .bar { height: 30px; display: flex; align-items: center; padding: 0 12px; gap: 8px; font-size: 12px; color: var(--muted); background: #1d1d1d; border-bottom: 1px solid var(--line); }
+  .shot .bar img { width: 14px; height: 14px; }
+  .shot > img { display: block; width: 100%; height: auto; }
+
+  section { padding: 70px 0 10px; }
+  h2 { font: 700 clamp(26px, 3.4vw, 34px) var(--heading); margin: 0 0 8px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); margin: 0 auto 34px; max-width: 620px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--glass); border: 1px solid var(--line); border-radius: 6px; padding: 22px 22px 18px; backdrop-filter: blur(18px) saturate(140%); }
+  .card h3 { font: 700 19px var(--heading); margin: 12px 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .ic { width: 38px; height: 38px; border-radius: 6px; display: grid; place-items: center; background: rgb(var(--accent-rgb) / .14); color: var(--accent); }
+  .card .ic svg { width: 20px; height: 20px; }
+
+  .safe { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .safe { grid-template-columns: 1fr; } header nav a.hide-sm { display: none; } }
+  .steps { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+  .steps li { margin: 4px 0; }
+  .steps b, .card b { color: var(--text); }
+  .hash { margin-top: 12px; font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; background: rgba(0, 0, 0, .35); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; word-break: break-all; color: #cfd6e6; }
+  .hash .label { display: block; color: var(--muted); font-family: inherit; margin-bottom: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 15px; }
+
+  .support { text-align: center; }
+  .support .btn { margin-top: 6px; }
+  footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="">
+    <span class="name">ABC+</span>
+    <nav>
+      <a href="#features" class="hide-sm">Features</a>
+      <a href="#safe" class="hide-sm">Is it safe?</a>
+      <a href="https://github.com/Zetph/ABCPlus/releases">All releases</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <img class="logo" src="icon.png" alt="ABC+ icon">
+    <h1>A Better Companion <span class="plus">+</span></h1>
+    <p class="lead">Organise, update and set up your VRChat projects in one tidy window. ABC+ works alongside the VRChat Creator Companion and uses the same projects and packages.</p>
+    <div class="cta">
+      <a class="btn primary" id="dl" href="https://github.com/Zetph/ABCPlus/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span id="dl-text">Download for Windows</span>
+      </a>
+      <a class="btn ghost" id="portable" href="https://github.com/Zetph/ABCPlus/releases/latest">Portable version</a>
+    </div>
+    <div class="meta" id="meta">Free · Windows 10 and 11 · Keeps itself up to date</div>
+  </div>
+
+  <div class="shot">
+    <div class="bar"><img src="favicon.png" alt="">ABC+</div>
+    <img src="screenshot.webp" width="1320" height="690" alt="ABC+ showing projects sorted into colour-coded categories, with package updates waiting">
+  </div>
+
+  <section id="features">
+    <h2>Everything in its place</h2>
+    <p class="sub">The things you do every day with VRChat projects, without the hunting around.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>Categories and labels</h3>
+        <p>Drag projects into colour-coded categories, add labels, search, and link a category to a folder so new projects land in the right place.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg></div>
+        <h3>Automatic package updates</h3>
+        <p>See which projects have updates, update one or everything at once, or let ABC+ do it for you. Risky updates are flagged before anything changes.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>Presets</h3>
+        <p>Save the packages and .unitypackage files you always use, with the versions you want. New projects start with all of it imported, and you can share presets with friends.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Backups and safe deletes</h3>
+        <p>One-click backups that skip Unity's cache, automatic backups before imports, and deletes that go to the Recycle Bin.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+        <h3>PC and Quest</h3>
+        <p>Pick a project's platform and ABC+ keeps a separate cache for each, so switching between PC and Quest doesn't reimport everything.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        <h3>Works with the Creator Companion</h3>
+        <p>Your projects, package sources and "Add to VCC" links just work. Keep using VCC whenever you like; ABC+ never touches your VRChat login.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="safe">
+    <h2>Is it safe?</h2>
+    <p class="sub">ABC+ is free and made by one person. It isn't code-signed yet, so here's how to check it yourself.</p>
+    <div class="safe">
+      <div class="card">
+        <h3>"Windows protected your PC"</h3>
+        <p>Windows warns about apps without a paid signing certificate. If you see it the first time you run the installer:</p>
+        <ol class="steps">
+          <li>Click <b>More info</b>.</li>
+          <li>Click <b>Run anyway</b>.</li>
+        </ol>
+        <p style="margin-top:12px">A few antivirus scanners that guess from how a file looks may flag the installer. The major engines, including Microsoft Defender, don't. The full results for every release are on VirusTotal.</p>
+      </div>
+      <div class="card">
+        <h3>Check your download</h3>
+        <p>In PowerShell, <code>Get-FileHash</code> on the installer should print exactly this:</p>
+        <div class="hash" id="hash"><span class="label" id="hash-label">SHA-256</span><span id="hash-value">Listed on the <a href="https://github.com/Zetph/ABCPlus/releases/latest">release page</a>.</span></div>
+        <div class="links">
+          <a id="vt" href="https://github.com/Zetph/ABCPlus/releases/latest">VirusTotal scan results</a>
+          <a id="notes" href="https://github.com/Zetph/ABCPlus/releases/latest">What's new</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="support">
+    <h2>Like it?</h2>
+    <p class="sub">ABC+ is free, with no adverts and no account, and it stays that way whether you give or not. If it's earned a place on your computer, you can leave a tip.</p>
+    <a class="btn ghost" href="https://ko-fi.com/zetph">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+      Support on Ko-fi
+    </a>
+  </section>
+
+  <footer>
+    <span>ABC+ by Zetph · <span id="foot-version">Windows only</span></span>
+    <span>Not made by or affiliated with VRChat Inc.</span>
+  </footer>
+</div>
+
+<script>
+// Fills in the newest release: download links, version, size, checksum and VirusTotal link.
+(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/Zetph/ABCPlus/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return;
+    const rel = await r.json();
+    const version = (rel.tag_name || '').replace(/^v/, '');
+    const assets = rel.assets || [];
+    const setup = assets.find(a => /setup.*\.exe$/i.test(a.name));
+    const portable = assets.find(a => /portable.*\.exe$/i.test(a.name));
+    if (setup) {
+      document.getElementById('dl').href = setup.browser_download_url;
+      document.getElementById('dl-text').textContent = `Download for Windows · ${version}`;
+      document.getElementById('meta').textContent =
+        `Free · ${(setup.size / 1048576).toFixed(1)} MB · Windows 10 and 11 · Keeps itself up to date`;
+    }
+    if (portable) document.getElementById('portable').href = portable.browser_download_url;
+    document.getElementById('foot-version').textContent = `Version ${version}`;
+    document.getElementById('notes').href = rel.html_url;
+    const body = rel.body || '';
+    if (setup) {
+      const esc = setup.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const sum = body.match(new RegExp(esc + '\\s*\\|\\s*`([0-9a-f]{64})`'));
+      if (sum) {
+        document.getElementById('hash-label').textContent = setup.name;
+        document.getElementById('hash-value').textContent = sum[1];
+      }
+      const vt = body.match(new RegExp('\\[' + esc + '\\]\\((https://www\\.virustotal\\.com/[^)]+)\\)'));
+      if (vt) document.getElementById('vt').href = vt[1];
+    }
+  } catch (e) { /* the links fall back to the releases page */ }
+})();
+
+// Animated background (the ABC+ showcase background), drawn at reduced resolution and frame
+// rate to stay light, paused when the tab is hidden, still for people who prefer less motion.
+(() => {
+  const LOOP = 20, BASE = '#141414', INTENSITY = 0.9, SCALE = 0.5, FPS = 30;
+  const BLOBS = [
+    { c: [120,150,255], a: .34, r: .40, x: .28, y: .38, dx: .14, dy: .12, fx: 1, fy: 1, p: 0.0 },
+    { c: [130, 90,255], a: .30, r: .38, x: .74, y: .64, dx: .12, dy: .12, fx: 1, fy: 2, p: 1.7 },
+    { c: [ 40,200,190], a: .20, r: .32, x: .64, y: .20, dx: .16, dy: .08, fx: 2, fy: 1, p: 3.1 },
+    { c: [ 90,110,255], a: .18, r: .42, x: .18, y: .82, dx: .10, dy: .08, fx: 1, fy: 1, p: 4.4 },
+    { c: [170,140,255], a: .12, r: .26, x: .50, y: .50, dx: .22, dy: .14, fx: 1, fy: 1, p: 2.2 },
+  ];
+  const STREAKS = [
+    { ang: -0.38, off: .15, w: .10, a: .045, f: 1, p: 0.0 },
+    { ang: -0.38, off: .65, w: .16, a: .035, f: 1, p: 3.0 },
+  ];
+  const cv = document.getElementById('bg'), ctx = cv.getContext('2d');
+  let W, H, grain;
+  function resize() {
+    W = cv.width = Math.max(1, Math.round(innerWidth * SCALE));
+    H = cv.height = Math.max(1, Math.round(innerHeight * SCALE));
+    grain = document.createElement('canvas'); grain.width = grain.height = 128;
+    const g = grain.getContext('2d'), d = g.createImageData(128, 128);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = 6; }
+    g.putImageData(d, 0, 0);
+  }
+  const TAU = Math.PI * 2;
+  function draw(t) {
+    const k = (t % LOOP) / LOOP * TAU;
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = BASE; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'screen';
+    for (const b of BLOBS) {
+      const cx = (b.x + b.dx * Math.sin(k * b.fx + b.p)) * W, cy = (b.y + b.dy * Math.cos(k * b.fy + b.p * 1.3)) * H;
+      const r = b.r * W * (1 + .08 * Math.sin(k + b.p)), a = b.a * INTENSITY * (.85 + .15 * Math.sin(k * 2 + b.p));
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r), [R, G, B] = b.c;
+      g.addColorStop(0, `rgba(${R},${G},${B},${a})`); g.addColorStop(.35, `rgba(${R},${G},${B},${a * .45})`);
+      g.addColorStop(.7, `rgba(${R},${G},${B},${a * .12})`); g.addColorStop(1, `rgba(${R},${G},${B},0)`);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    for (const s of STREAKS) {
+      ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(s.ang);
+      const span = Math.hypot(W, H), pos = (s.off - .5 + .12 * Math.sin(k * s.f + s.p)) * span, w = s.w * span;
+      const a = s.a * INTENSITY * (.6 + .4 * Math.sin(k * s.f + s.p + 1));
+      const g = ctx.createLinearGradient(pos - w, 0, pos + w, 0);
+      g.addColorStop(0, 'rgba(200,215,255,0)'); g.addColorStop(.5, `rgba(200,215,255,${a})`); g.addColorStop(1, 'rgba(200,215,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(-span, -span, span * 2, span * 2); ctx.restore();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    const v = ctx.createRadialGradient(W/2, H/2, Math.min(W,H) * .35, W/2, H/2, Math.hypot(W,H) * .6);
+    v.addColorStop(0, 'rgba(10,10,12,0)'); v.addColorStop(1, 'rgba(8,8,10,.7)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, W, H);
+  }
+  resize(); addEventListener('resize', () => { resize(); draw(last / 1000); });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last = 0, prev = 0;
+  if (still) { draw(0); return; }
+  function loop(now) {
+    if (!document.hidden && now - prev >= 1000 / FPS) { prev = now; last = now; draw(now / 1000); }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
