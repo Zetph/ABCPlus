@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ABC+ · A Better Companion + for VRChat creators</title>
-<meta name="description" content="ABC+ organises, updates and sets up your VRChat projects, alongside the VRChat Creator Companion. Free for Windows.">
+<meta name="description" content="ABC+ organises, updates, backs up and sets up your VRChat projects, alongside the VRChat Creator Companion. Free for Windows.">
 <meta property="og:title" content="ABC+ · A Better Companion +">
 <meta property="og:description" content="Organise, update and set up your VRChat projects. Free for Windows.">
 <meta property="og:image" content="screenshot.webp">
@@ -47,14 +47,36 @@
   .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
 
   .shot { margin: 46px auto 0; max-width: 1120px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .4); background: #1a1a1a; }
-  .shot .bar { height: 30px; display: flex; align-items: center; padding: 0 12px; gap: 8px; font-size: 12px; color: var(--muted); background: #1d1d1d; border-bottom: 1px solid var(--line); }
-  .shot .bar img { width: 14px; height: 14px; }
+  .new-tag { display: inline-block; margin: 0 auto 14px; padding: 5px 14px; border-radius: 999px; font: 700 14px var(--heading); letter-spacing: .04em; color: #dfe6ff; background: rgb(var(--accent-rgb) / .14); border: 1px solid rgb(var(--accent-rgb) / .5); }
+  .center { text-align: center; }
+  .carousel { position: relative; margin: 0 auto; }
+  .car-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 8px; border: 1px solid var(--line-strong); box-shadow: 0 30px 70px rgba(0, 0, 0, .55); scrollbar-width: none; }
+  .car-track::-webkit-scrollbar { display: none; }
+  .car-track img { flex: 0 0 100%; width: 100%; height: auto; scroll-snap-align: center; display: block; }
+  .car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(20, 20, 22, .7); backdrop-filter: blur(10px); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+  .car-btn:hover { background: rgba(40, 40, 46, .85); }
+  .car-btn.prev { left: 12px; } .car-btn.next { right: 12px; }
+  .car-btn svg { width: 20px; height: 20px; }
+  .car-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .car-dots button { width: 9px; height: 9px; padding: 0; border-radius: 99px; border: none; background: var(--line-strong); cursor: pointer; transition: width .2s, background .2s; }
+  .car-dots button.on { width: 26px; background: var(--accent); }
+  .show { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin: 0 0 46px; }
+  .show.flip .pic { order: 2; }
+  .show .pic { border-radius: 8px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 30px 70px rgba(0, 0, 0, .55); background: #111; }
+  .show .pic img { display: block; width: 100%; height: auto; }
+  .show .pic.tall { max-width: 420px; justify-self: center; }
+  .show h3 { font: 700 26px var(--heading); margin: 0 0 8px; }
+  .show p { margin: 0 0 10px; color: var(--muted); }
+  .show ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .show li { margin: 4px 0; }
+  .show li b { color: var(--text); }
+  @media (max-width: 820px) { .show { grid-template-columns: 1fr; } .show.flip .pic { order: 0; } }
   .shot > img { display: block; width: 100%; height: auto; }
 
   section { padding: 70px 0 10px; }
   h2 { font: 700 clamp(26px, 3.4vw, 34px) var(--heading); margin: 0 0 8px; text-align: center; }
   .sub { text-align: center; color: var(--muted); margin: 0 auto 34px; max-width: 620px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .card { background: var(--glass); border: 1px solid var(--line); border-radius: 6px; padding: 22px 22px 18px; backdrop-filter: blur(18px) saturate(140%); }
   .card h3 { font: 700 19px var(--heading); margin: 12px 0 6px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -84,6 +106,8 @@
     <img src="icon.png" alt="">
     <span class="name">ABC+</span>
     <nav>
+      <a href="#new" class="hide-sm">What's new</a>
+      <a href="#tour" class="hide-sm">Take a look</a>
       <a href="#features" class="hide-sm">Features</a>
       <a href="#safe" class="hide-sm">Is it safe?</a>
       <a href="https://github.com/Zetph/ABCPlus/releases">All releases</a>
@@ -105,18 +129,72 @@
   </div>
 
   <div class="shot">
-    <div class="bar"><img src="favicon.png" alt="">ABC+</div>
-    <img src="screenshot.webp" width="2560" height="870" alt="ABC+ showing projects sorted into colour-coded categories, with package updates waiting">
+    <img src="screenshot.webp" width="1920" height="750" alt="The ABC+ Home page: continue your last project, recent projects, what needs attention, disk use, upload history and backups">
   </div>
+
+  <section id="new">
+    <div class="center"><span class="new-tag">NEW IN 0.15</span></div>
+    <h2>Overhauled Layout</h2>
+    <p class="sub">A Home page, picture cards, quick filters, upload history and automatic backups.</p>
+
+    <div class="show">
+      <div class="pic tall"><img src="cards.webp" width="900" height="964" loading="lazy" alt="Projects shown as picture cards in colour-coded categories"></div>
+      <div>
+        <h3>Picture cards or a list</h3>
+        <p>See your projects at a glance, and switch to a compact list whenever you like.</p>
+        <ul>
+          <li><b>When it was opened</b>, its size, and whether it needs anything</li>
+          <li><b>Drag and drop</b> between categories in either view</li>
+          <li><b>Details docked</b> beside the list, with notes, labels and backups</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="show flip">
+      <div class="pic"><img src="filters.webp" width="1200" height="454" loading="lazy" alt="Only the WIPs category with the Uploaded label is shown, with a Show all projects button"></div>
+      <div>
+        <h3>Find any project in two clicks</h3>
+        <p>Click a category in the sidebar to see only that category, then add a label to narrow it down further. <b>Show all projects</b> brings everything back.</p>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="pic"><img src="presets.webp" width="1200" height="769" loading="lazy" alt="A preset with VCC packages and .unitypackage files in colour-coded groups"></div>
+      <div>
+        <h3>Presets, organised your way</h3>
+        <p>Start new projects with everything you always use already in.</p>
+        <ul>
+          <li><b>VCC packages</b>, pinned to a version or always the latest</li>
+          <li><b>.unitypackage files</b> from Booth, Gumroad or Jinxxy, imported in your order</li>
+          <li><b>Your own groups and folders</b>, so big presets stay tidy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tour">
+    <h2>Take a look</h2>
+    <div class="carousel">
+      <div class="car-track" id="car">
+        <img src="promo-feat.webp" width="1600" height="900" alt="Overhauled layout: Home page, picture cards, upload history, automatic backups and disk overview">
+        <img src="promo-filter.webp" width="1600" height="900" loading="lazy" alt="Find any project in two clicks: pick a category, add a label, show all projects">
+        <img src="promo-presets.webp" width="1600" height="900" loading="lazy" alt="Presets organised your way: VCC packages, .unitypackage files, your own groups and folders">
+        <img src="promo-settings.webp" width="1600" height="900" loading="lazy" alt="Make it yours: themes and text size, backups, labels, PC and Quest">
+      </div>
+      <button class="car-btn prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="car-btn next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="car-dots" id="car-dots"></div>
+  </section>
 
   <section id="features">
     <h2>Everything in its place</h2>
-    <p class="sub">The things you do every day with VRChat projects, without the hunting around.</p>
+    <p class="sub">Everything ABC+ does for your VRChat projects.</p>
     <div class="grid">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
         <h3>Categories and labels</h3>
-        <p>Drag projects into colour-coded categories, add labels, search, and link a category to a folder so new projects land in the right place.</p>
+        <p>Drag projects into colour-coded categories, filter by category and label from the sidebar, search, and link a category to a folder so new projects land in the right place.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg></div>
@@ -131,7 +209,17 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <h3>Backups and safe deletes</h3>
-        <p>One-click backups that skip Unity's cache, automatic backups before imports, and deletes that go to the Recycle Bin.</p>
+        <p>One-click backups that skip Unity's cache, automatic backups on a schedule you choose, and deletes that go to the Recycle Bin.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/><path d="M5 21h14"/></svg></div>
+        <h3>Upload history</h3>
+        <p>See when each avatar or world was last uploaded, for PC and Quest. Optional, and it only listens for the VRChat SDK's own "upload succeeded" event.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+        <h3>Disk overview</h3>
+        <p>See which projects use the most space, and clear Unity's Library cache in one click when you need room back.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
@@ -173,7 +261,7 @@
 
   <section class="support">
     <h2>Like it?</h2>
-    <p class="sub">ABC+ is free, with no adverts and no account, and it stays that way whether you give or not. If it's earned a place on your computer, you can leave a tip.</p>
+    <p class="sub">ABC+ is free, with no adverts and no account, and it stays free whether you give or not. If you find it useful, you can leave a tip.</p>
     <a class="btn ghost" href="https://ko-fi.com/zetph">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
       Support on Ko-fi
@@ -281,6 +369,23 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+})();
+</script>
+<script>
+// Promo carousel: arrows, dots, swipe (native scrolling) and a gentle auto-advance that stops once touched.
+(() => {
+  const track = document.getElementById('car'), dots = document.getElementById('car-dots');
+  const slides = [...track.children];
+  slides.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', `Show image ${i + 1}`); b.onclick = () => { stop(); go(i); }; dots.appendChild(b); });
+  const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth });
+  const mark = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur()));
+  track.addEventListener('scroll', () => requestAnimationFrame(mark)); mark();
+  document.querySelector('.car-btn.prev').onclick = () => { stop(); go(cur() - 1); };
+  document.querySelector('.car-btn.next').onclick = () => { stop(); go(cur() + 1); };
+  let timer = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : setInterval(() => { if (!document.hidden) go(cur() + 1); }, 6000);
+  function stop() { clearInterval(timer); timer = null; }
+  track.addEventListener('pointerdown', stop); track.addEventListener('wheel', stop, { passive: true });
 })();
 </script>
 </body>
