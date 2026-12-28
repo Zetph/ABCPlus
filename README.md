@@ -20,3 +20,7 @@ To check a download yourself, every release lists:
 
 - **SHA-256 checksums** for each file (also in `SHA256SUMS.txt`). In PowerShell, `Get-FileHash .\ABC-Plus-Setup-x.exe` should print the same value.
 - **VirusTotal links** with the full scan results for each file.
+
+## Credits
+
+ABC+ uses [vrc-get](https://github.com/vrc-get/vrc-get)'s open-source library (MIT) to manage projects and packages, and [ALCOM's project templates](https://github.com/vrc-get/vrc-get/tree/master/vrc-get-gui/project-templates) (MPL-2.0) for new projects. ABC+ is a separate app and isn't affiliated with vrc-get, ALCOM or VRChat Inc. Every licence is in the app, under Settings > Credits and licences.
